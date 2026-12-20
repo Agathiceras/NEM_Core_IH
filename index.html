@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- YouTube embeds need the page address as referrer (otherwise: Error 153) -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Teaching with the lesson in the BO</title>
+<script>
+/* Language: ?lang=xx loads assets/content-xx.js (falls back to English).
+   Shortcuts: es.html · pt.html · tr.html · it.html · pl.html
+   The example cards are the REAL cards of Vibe Coding Lesson 1 in bo-copy/ (it → 2330, pl → 2331, the rest → 2328). */
+(function(){ var m = /[?&]lang=([a-z]{2}(?:-[A-Za-z]{2})?)/.exec(location.search); window.LANG = m ? m[1] : 'en';
+  document.write('<script src="assets/content-' + LANG + '.js"><\/script>'); })();
+</script>
+<script>
+/* The requested language file is missing or has an error: show English, and say so (useful while checking a translation) */
+if (!window.EM2){
+  if (LANG !== 'en') document.addEventListener('DOMContentLoaded', function(){ var b = document.createElement('div');
+    b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#E5484D;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center';
+    b.textContent = '⚠ assets/content-' + LANG + '.js could not be loaded (missing file or an error inside it). Showing English instead.'; document.body.appendChild(b); });
+  window.LANG = 'en';
+  document.write('<script src="assets/content-en.js"><\/script>');
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"></div>
+<!-- Languages of this training (switch in the top bar). Add a language = add its files in assets/ + one line here. -->
+<script>window.TRAINING_LANGS = [['en','English'],['es','Español'],['pt','Português'],['tr','Türkçe'],['it','Italiano'],['pl','Polski']];</script>
+<script src="assets/engine.js"></script>
+<!-- Time per module (LMS fields time_* + TD time sheet), same file as the EM course trainings.
+     It counts nothing for the reviewer (?dev=<key>): see window.KL_DEV_ALLOWED in assets/engine.js. -->
+<script src="assets/td-time.js"></script>
+</body>
+</html>
