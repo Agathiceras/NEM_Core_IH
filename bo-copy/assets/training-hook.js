@@ -14,14 +14,18 @@
   var q = new URLSearchParams(location.search);
   var LANGS = ['en', 'es', 'pt', 'tr', 'it', 'pl'];
   var isPlatform = /platform\.html$/i.test(location.pathname);
-  try {
-    if (!isPlatform && LANGS.indexOf((q.get('lang') || '').toLowerCase()) >= 0)   // always the language of the current training (switching language updates it)
-      sessionStorage.setItem('kl-train-lang', q.get('lang').toLowerCase());
-  } catch (e) {}
+  // The language of the training lives in window.name ("kl-lang=xx;kl-found=1"): it lasts as long as this BO window
+  // (the BO turns tr into en in its own links, so the first ?lang= of the window is the one of the training).
+  // A new BO window of the training starts with an empty window.name.
+  function nm(k) { var m = new RegExp('(?:^|;)' + k + '=([^;]*)').exec(window.name || ''); return m ? m[1] : null; }
+  function setNm(k, v) { var s = (window.name || '').split(';').filter(function (x) { return x && x.indexOf(k + '=') !== 0; }); s.push(k + '=' + v); window.name = s.join(';'); }
+  var ql = (q.get('lang') || '').toLowerCase();
+  if (!isPlatform && !nm('kl-lang') && LANGS.indexOf(ql) >= 0) setNm('kl-lang', ql);
+  try { if (nm('kl-lang')) sessionStorage.setItem('kl-train-lang', nm('kl-lang')); } catch (e) {}
   if (!isPlatform) return;
 
   var lg = 'en';
-  try { lg = (q.get('tl') || sessionStorage.getItem('kl-train-lang') || q.get('lang') || 'en').toLowerCase(); } catch (e) {}
+  try { lg = (q.get('tl') || nm('kl-lang') || sessionStorage.getItem('kl-train-lang') || q.get('lang') || 'en').toLowerCase(); } catch (e) {}
   function css(t) { var s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); }
   function post(msg) {
     try { if (window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {}
@@ -117,39 +121,39 @@
 
   // Shown every time the BO window of the training is opened and the lesson is found (window.name lives as long as
   // that window/iframe: it doesn't come back while the tutor moves between the cards, but it does in a new window).
-  if (window.name === 'kl-bo-found-shown') return;
-  window.name = 'kl-bo-found-shown';
+  if (nm('kl-found')) return;
+  setNm('kl-found', '1');
 
   var TXT = {
     en: { title: 'You found the lesson manual!',
           done: '✅ Activity completed: you found the Teacher notes.',
           body: 'This is the material of <b>Lesson 1</b> of Vibe Coding. The yellow block with <b>{TN}</b> at the top of the card is your manual: the plan of the whole lesson, the main result, and what to do when you’re short on time or the tech fails. Every card has its own notes too.',
-          next: '<b>Next step:</b> take a minute to read the {TN}. Then go back to the Courses list and explore the other two courses, <b>Code & Game lvl 1</b> and <b>Game Studio Camp</b> (with Pixel Art): look at how their notes are organised. When you’re ready, close this window with <b>✕ Close</b> at the top and answer the module check.',
+          next: '<b>Next step:</b> take a minute to read the {TN}: these are the notes you will teach Lesson 1 with. When you are ready, close this window with <b>✕ Close</b> at the top and answer the module check.',
           btn: 'Read the {TN}' },
     es: { title: '¡Encontraste el manual de la clase!',
           done: '✅ Actividad completada: encontraste las notas del tutor.',
           body: 'Este es el material de la <b>Lesson 1</b> de Vibe Coding. El bloque amarillo con <b>{TN}</b> arriba de la tarjeta es tu manual: el plan de toda la clase, el resultado principal y qué hacer si te falta tiempo o falla la tecnología. Cada tarjeta tiene también sus propias notas.',
-          next: '<b>Siguiente paso:</b> tómate un minuto para leer las {TN}. Luego vuelve a la lista de cursos y explora los otros dos, <b>Code & Game lvl 1</b> y <b>Game Studio Camp</b> (con Pixel Art): fíjate cómo están organizadas sus notas. Cuando estés listo/a, cierra esta ventana con <b>✕ Cerrar</b> arriba y responde la verificación del módulo.',
+          next: '<b>Siguiente paso:</b> tómate un minuto para leer las {TN}: son las notas con las que vas a dar la clase 1. Cuando estés listo/a, cierra esta ventana con <b>✕ Cerrar</b> arriba y responde la verificación del módulo.',
           btn: 'Leer las {TN}' },
     pt: { title: 'Você encontrou o manual da aula!',
           done: '✅ Atividade concluída: você encontrou as notas do tutor.',
           body: 'Este é o material da <b>Lesson 1</b> de Vibe Coding. O bloco amarelo com <b>{TN}</b> no topo do cartão é o seu manual: o plano da aula inteira, o resultado principal e o que fazer se faltar tempo ou a tecnologia falhar. Cada cartão também tem as suas próprias notas.',
-          next: '<b>Próximo passo:</b> tire um minuto para ler as {TN}. Depois volte à lista de cursos e explore os outros dois, <b>Code & Game lvl 1</b> e <b>Game Studio Camp</b> (com Pixel Art): veja como as notas deles estão organizadas. Quando estiver pronto, feche esta janela com <b>✕ Fechar</b> no topo e responda à verificação do módulo.',
+          next: '<b>Próximo passo:</b> tire um minuto para ler as {TN}: são as notas com as quais você vai dar a aula 1. Quando estiver pronto, feche esta janela com <b>✕ Fechar</b> no topo e responda à verificação do módulo.',
           btn: 'Ler as {TN}' },
     tr: { title: 'Ders kılavuzunu buldunuz!',
           done: '✅ Etkinlik tamamlandı: öğretmen notlarını buldunuz.',
           body: 'Bu, Vibe Coding <b>Lesson 1</b> dersinin materyalidir. Kartın üstündeki <b>{TN}</b> yazan sarı blok sizin kılavuzunuzdur: tüm dersin planı, ana sonuç ve zaman yetmediğinde ya da teknoloji bozulduğunda ne yapacağınız. Her kartın da kendi notları vardır.',
-          next: '<b>Sonraki adım:</b> {TN} bölümünü okumak için bir dakikanızı ayırın. Sonra kurs listesine dönün ve diğer iki kursu keşfedin: <b>Code & Game lvl 1</b> ve <b>Game Studio Camp</b> (Pixel Art ile). Notlarının nasıl düzenlendiğine bakın. Hazır olduğunuzda bu pencereyi üstteki <b>✕ Kapat</b> ile kapatın ve modül kontrolünü yanıtlayın.',
+          next: '<b>Sonraki adım:</b> {TN} bölümünü okumak için bir dakikanızı ayırın: Ders 1 dersini bu notlarla vereceksiniz. Hazır olduğunuzda bu pencereyi üstteki <b>✕ Kapat</b> ile kapatın ve modül kontrolünü yanıtlayın.',
           btn: '{TN} bölümünü oku' },
     it: { title: 'Hai trovato il manuale della lezione!',
           done: '✅ Attività completata: hai trovato le note per il tutor.',
           body: 'Questo è il materiale della <b>Lezione 1</b> di Vibe Coding. Il blocco giallo con <b>{TN}</b> in cima alla scheda è il tuo manuale: il piano di tutta la lezione, il risultato principale e cosa fare se manca tempo o la tecnologia non funziona. Ogni scheda ha anche le sue note.',
-          next: '<b>Prossimo passo:</b> prenditi un minuto per leggere le {TN}. Poi torna all’elenco dei corsi ed esplora gli altri due, <b>Code & Game lvl 1</b> e <b>Game Studio Camp</b> (con Pixel Art): guarda come sono organizzate le loro note. Quando sei pronto, chiudi questa finestra con <b>✕ Chiudi</b> in alto e rispondi alla verifica del modulo.',
+          next: '<b>Prossimo passo:</b> prenditi un minuto per leggere le {TN}: sono le note con cui terrai la lezione 1. Quando sei pronto, chiudi questa finestra con <b>✕ Chiudi</b> in alto e rispondi alla verifica del modulo.',
           btn: 'Leggi le {TN}' },
     pl: { title: 'Masz instrukcję do lekcji!',
           done: '✅ Zadanie wykonane: znalazłeś notatki dla nauczyciela.',
           body: 'To jest materiał <b>Lekcji 1</b> kursu Vibe Coding. Żółty blok <b>{TN}</b> na górze karty to twoja instrukcja: plan całej lekcji, główny rezultat i co zrobić, gdy brakuje czasu albo zawodzi technika. Każda karta ma też własne notatki.',
-          next: '<b>Następny krok:</b> poświęć minutę na przeczytanie {TN}. Potem wróć do listy kursów i przejrzyj dwa pozostałe: <b>Code & Game lvl 1</b> i <b>Game Studio Camp</b> (z Pixel Art). Zobacz, jak są ułożone ich notatki. Kiedy skończysz, zamknij to okno przyciskiem <b>✕ Zamknij</b> u góry i odpowiedz na pytania sprawdzające.',
+          next: '<b>Następny krok:</b> poświęć minutę na przeczytanie {TN}: to notatki, z którymi poprowadzisz lekcję 1. Kiedy skończysz, zamknij to okno przyciskiem <b>✕ Zamknij</b> u góry i odpowiedz na pytania sprawdzające.',
           btn: 'Przeczytaj {TN}' }
   };
   var CG = {
