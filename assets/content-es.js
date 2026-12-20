@@ -178,7 +178,7 @@ window.EM2 = {
       exp: [
         { t: "html", html: "<p class=\"bigq\">❓ Entonces, ¿cómo preparo la clase sin un manual?</p><p>Muy fácil: el contenido de <b>cada clase está en el BO</b>. Este video corto te muestra cómo encontrarlo:</p>" },
         { t: "callout", kind: "tip", e: "📝", html: "El video usa el curso <b>Pixel Art</b> como ejemplo. Encuentras la clase <b>de la misma forma en cada curso con el nuevo formato</b>, pero las notas pueden estar organizadas un poco distinto de un curso a otro: por ejemplo, la cantidad de desplegables no siempre es la misma." },
-        { t: "video", src: "https://drive.google.com/file/d/15FygE2GD1DvcpDvNTQdJsFP9LQry-q15/preview",
+        { t: "video", native: true, src: "https://drive.google.com/file/d/1MHpeZu7G2BzEHPWOCxNoVWxPqYy66aS2/preview",
           title: "Cómo encontrar el material de la clase en el BO",
           list: ["Abre el curso de tu grupo en el BO.",
                  "Abre la clase: sus tarjetas <b>son</b> la clase.",
@@ -193,18 +193,18 @@ window.EM2 = {
     { id: "practice", t: "Práctica: encuentra una clase en el BO", k: "10 min",
       bridge: "¡Tu turno! Esta vez sin guía: encuentra tú solo/a el material de una clase en el BO.",
       exp: [
-        { t: "html", html: "<p>Aquí tienes una copia del BO, tal como la vas a ver en tu trabajo. Se abre en una ventana dentro de la capacitación, con tres cursos del nuevo formato. Imagina que acabas de recibir un grupo nuevo de LatAm: estudian <b>Code & Game lvl 1</b>, en español.</p><div class=\"goal\">🎯 Tu tarea: encuentra el material de la <b>Clase 1 de Code & Game lvl 1</b> (el curso <b>[2238] Code & Game lvl 1 … [LatAm]</b>) y lee sus Notas para el tutor.</div><ul><li>Usa lo que viste en el video del paso 2. ¡Tú puedes!</li><li>Cuando abras el material correcto, un mensaje te lo dirá.</li><li>Después explora con libertad los otros cursos: <b>Vibe Coding</b> (en inglés, italiano y polaco) y <b>Game Studio Camp</b> (tiene un módulo de Pixel Art). Abre una clase en cada uno y compara sus notas con las de Code & Game.</li><li>Cierra la ventana con <b>✕ Cerrar</b> y responde la verificación del módulo.</li></ul>" }
+        { t: "html", html: "<p>Aquí tienes una copia del BO, tal como la vas a ver en tu trabajo. Se abre en una ventana dentro de la capacitación.</p><div class='goal'>🎯 En esta actividad acabas de recibir un grupo con un curso del nuevo formato: <b>Code & Game lvl 1</b>, así que te toca buscar las notas con las que vas a dar la <b>clase 1</b>. Practícalo en el simulador de abajo.</div><ul><li>Usa lo que viste en el video del paso 2. ¡Tú puedes!</li><li>Cuando abras el material correcto, un mensaje te lo dirá.</li><li>Lee las Notas para el tutor, cierra la ventana con <b>✕ Cerrar</b> y responde la verificación del módulo.</li></ul>" }
       ],
       you: [
         { t: "boSim", flag: "boFound", msg: "bo-lesson-found", src: "bo-copy/index.html", e: "🗂️", badge: "El BO",
           title: "BO: encuentra el material de la clase",
-          text: "Una copia del BO real. Encuentra la Clase 1 de Code & Game lvl 1 y lee sus Notas para el tutor; luego explora los otros cursos: unos 10 minutos.",
+          text: "Una copia del BO real. Encuentra la clase 1 de Code & Game lvl 1 y lee sus Notas para el tutor.",
           doneText: "✅ Encontraste el material de la clase", todoText: "○ Encuentra el material de la clase en el BO",
-          winTodo: "🎯 Encuentra el material de la Clase 1 de Code & Game lvl 1 [LatAm] y lee sus Notas para el tutor. Cuando lo encuentres, aparecerá un mensaje.",
-          winDone: "✅ ¡Lo encontraste! Lee las Notas para el tutor, explora los otros cursos y luego cierra esta ventana con ✕ Cerrar y responde la verificación del módulo." },
+          winTodo: "🎯 Encuentra el material de la clase 1 de Code & Game lvl 1 y lee sus Notas para el tutor. Cuando lo encuentres, aparecerá un mensaje.",
+          winDone: "✅ ¡Lo encontraste! Lee las Notas para el tutor y luego cierra esta ventana con ✕ Cerrar y responde la verificación del módulo." },
         { t: "check", id: "bo", needs: "boFound", title: "Verificación del módulo: encontrar y preparar la clase",
           intro: "Cinco preguntas cortas sobre lo que encontraste en el BO. Responde todas y luego revisa. Necesitas {pct}%.",
-          fail: "❌ {right}/{total} correctas. Abre el BO otra vez, mira las notas de los tres cursos e inténtalo de nuevo.",
+          fail: "❌ {right}/{total} correctas. Abre el BO otra vez, lee las Notas para el tutor de la clase e inténtalo de nuevo.",
           questions: [
             { survey: true, q: "¿Fue fácil encontrar el material de la clase en el BO?",
               o: ["Sí, lo encontré enseguida",
@@ -336,18 +336,13 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "leadgrp", title: "Verificación del módulo: Lead the group",
-          intro: "Cuatro preguntas rápidas. Responde todas y luego revisa. Necesitas {pct}%.",
+          intro: "Tres preguntas rápidas. Responde todas y luego revisa. Necesitas {pct}%.",
           fail: "❌ {right}/{total} correctas. Vuelve a mirar la explicación y el video, e inténtalo otra vez.",
           questions: [
             { q: "Quieres que todos te sigan. ¿En qué orden lo haces?",
               o: ["Activas Lead the group y luego pides que abran Tareas",
                   "Abres Tareas y una tarjeta, luego Lead the group en la barra",
                   "Compartes tu pantalla y luego envías a todos el enlace"],
-              a: 1 },
-            { q: "Lead the group está activado. ¿Pides a tus estudiantes que abran la pestaña Tareas?",
-              o: ["Sí, o no van a ver la tarjeta que abres",
-                  "No, ven automáticamente lo que tienes abierto",
-                  "Solo a los estudiantes que llegaron tarde"],
               a: 1 },
             { q: "Con Lead the group activado, dibujas algo en el Studio integrado. ¿Qué ven tus estudiantes?",
               o: ["Tu dibujo aparece también en su Studio",
@@ -388,7 +383,7 @@ window.EM2 = {
         { t: "callout", kind: "tip", e: "🌟", html: "<b>Mostrar y publicar importan.</b> Cuando los estudiantes muestran su proyecto, reciben buen feedback y publican su trabajo, ven el resultado de su esfuerzo y cómo reaccionan los demás. Eso es lo que los mantiene motivados para seguir aprendiendo." }
       ],
       ex: [
-        { t: "video", src: "https://drive.google.com/file/d/1Ri104o_dSwwbaE1j3ZBd66WlvBLyqlUL/preview",
+        { t: "video", native: true, src: "https://drive.google.com/file/d/1Ri104o_dSwwbaE1j3ZBd66WlvBLyqlUL/preview",
           title: "Una clase real con el material en el BO",
           note: "Una clase real guiada con las tarjetas y Lead the group. No necesitas verla completa: mira el inicio, una tarjeta y el cierre. Todos los cursos con el nuevo formato funcionan igual." }
       ],
@@ -431,7 +426,7 @@ window.EM2 = {
       ],
       ex: [
         { t: "callout", kind: "tip", e: "🔄", html: "<b>Sparks se actualiza todo el tiempo</b>, así que lo que ves puede verse un poco distinto del video. Es normal: las partes principales siguen iguales." },
-        { t: "video", src: "https://drive.google.com/file/d/1isAQDb0ga-CaZnxQPCRKNqKqfP_GEh0R/preview",
+        { t: "video", native: true, src: "https://drive.google.com/file/d/1Gx04ufSZrGUdZHY-I4ANrC0BIN8nGb6B/preview",
           title: "Cómo funciona Kodland Sparks",
           note: "Un recorrido corto por la plataforma que usan tus estudiantes. Mira cómo <b>crean en el Studio</b>, <b>publican</b> su trabajo y arman la <b>página de su proyecto</b>." }
       ],
@@ -495,18 +490,16 @@ window.EM2 = {
           o: ["✅ Parte de mi preparación", "❌ No es parte"],
           fail: "❌ {right}/{total} correctas. Vuelve a mirar la rutina de arriba e inténtalo de nuevo.",
           questions: [
-            { q: "Abrir el curso de mi grupo en el BO y luego la clase", a: 0 },
+            { q: "Revisar cuál es el curso de mi grupo y estudiar el ID correcto", a: 0 },
             { q: "Preparar una presentación con diapositivas para mostrar la clase", a: 1 },
-            { q: "Leer la tarjeta 1: resultado principal, regla si falta tiempo, soluciones técnicas", a: 0 },
             { q: "Buscar el manual de la clase en la Wiki", a: 1 },
             { q: "Leer las Teacher notes de cada tarjeta", a: 0 },
             { q: "Aprenderme cada tarjeta de memoria, palabra por palabra", a: 1 },
-            { q: "Hacer yo toda la clase, como lo haría un estudiante", a: 0 },
+            { q: "Practicar la clase, al hacerla como lo haría un estudiante, antes de la clase real", a: 0 },
             { q: "Enviar a los estudiantes las respuestas de las actividades", a: 1 },
             { q: "Saber dónde está el respaldo o la solución lista", a: 0 },
             { q: "Leer la próxima clase, para despertar la curiosidad de los estudiantes", a: 0 },
             { q: "Mirar el video de la clase en las Teacher notes, si el curso lo tiene", a: 0 },
-            { q: "Desactivar la traducción automática de mi navegador", a: 0 },
             { q: "Preparar mi propia idea del proyecto, para que todos la copien", a: 1 }
           ]}
       ],

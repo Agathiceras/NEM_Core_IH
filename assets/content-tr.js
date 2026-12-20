@@ -192,18 +192,18 @@ window.EM2 = {
     { id: "practice", t: "Pratik: BO’da bir ders bulun", k: "10 dk",
       bridge: "Sıra sizde! Bu sefer rehber yok: bir dersin materyalini BO’da kendiniz bulun.",
       exp: [
-        { t: "html", html: "<p>Burada BO’nun bir kopyası var, tam olarak işinizde göreceğiniz gibi. Eğitimin içinde bir pencerede, yeni formattaki üç kursla açılır. Yeni bir grup aldığınızı düşünün: <b>Vibe Coding</b> kursunu çalışıyorlar.</p><div class=\"goal\">🎯 Göreviniz: <b>Vibe Coding Ders 1</b> (<b>[2328] Vibe Coding … [test]</b> kursu, İngilizce)’in materyalini bulun ve Teacher notes’unu okuyun.</div><ul><li>2. adımdaki videoda gördüklerinizi kullanın. Yapabilirsiniz!</li><li>Doğru materyali açtığınızda bir mesaj size haber verir.</li><li>Sonra diğer iki kursu, <b>Code & Game lvl 1</b> ve <b>Game Studio Camp</b>’i (içinde bir Pixel Art modülü var) serbestçe keşfedin. Her birinde bir ders açın ve Teacher notes’larını Vibe Coding’inkilerle karşılaştırın.</li><li>Pencereyi <b>✕ Kapat</b> ile kapatın ve modül kontrolünü cevaplayın.</li></ul>" }
+        { t: "html", html: "<p>Burada BO’nun bir kopyası var, tam olarak işinizde göreceğiniz gibi. Eğitimin içinde bir pencerede açılır.</p><div class='goal'>🎯 Bu etkinlikte yeni formatta bir kursu olan bir grup aldınız: <b>Vibe Coding</b>. Şimdi <b>Ders 1</b>’i vereceğiniz notları bulma sırası sizde. Aşağıdaki simülatörde pratik yapın.</div><ul><li>2. adımdaki videoda gördüklerinizi kullanın. Yapabilirsiniz!</li><li>Doğru materyali açtığınızda bir mesaj size haber verir.</li><li>Teacher notes’u okuyun, pencereyi <b>✕ Kapat</b> ile kapatın ve modül kontrolünü cevaplayın.</li></ul>" }
       ],
       you: [
         { t: "boSim", flag: "boFound", msg: "bo-lesson-found", src: "bo-copy/index.html", e: "🗂️", badge: "BO",
           title: "BO: ders materyalini bulun",
-          text: "Gerçek BO’nun bir kopyası. Vibe Coding Ders 1’i bulun ve Teacher notes’unu okuyun, sonra diğer iki kursu keşfedin: yaklaşık 10 dakika.",
+          text: "Gerçek BO’nun bir kopyası. Vibe Coding Ders 1’i bulun ve Teacher notes’unu okuyun.",
           doneText: "✅ Ders materyalini buldunuz", todoText: "○ Ders materyalini BO’da bulun",
           winTodo: "🎯 Vibe Coding Ders 1’in materyalini bulun ve Teacher notes’unu okuyun. Bulduğunuzda bir mesaj görünür.",
-          winDone: "✅ Buldunuz! Teacher notes’u okuyun, diğer iki kursu keşfedin, sonra bu pencereyi ✕ Kapat ile kapatın ve modül kontrolünü cevaplayın." },
+          winDone: "✅ Buldunuz! Teacher notes’u okuyun, sonra bu pencereyi ✕ Kapat ile kapatın ve modül kontrolünü cevaplayın." },
         { t: "check", id: "bo", needs: "boFound", title: "Modül kontrolü: dersi bulmak ve hazırlamak",
           intro: "BO’da bulduklarınızla ilgili beş kısa soru. Hepsini cevaplayın, sonra kontrol edin. %{pct} gerekiyor.",
-          fail: "❌ {right}/{total} doğru. BO’yu tekrar açın, üç kursun notlarına bakın ve bir kez daha deneyin.",
+          fail: "❌ {right}/{total} doğru. BO’yu tekrar açın, dersin Teacher notes’unu okuyun ve bir kez daha deneyin.",
           questions: [
             { survey: true, q: "Ders materyalini BO’da bulmak kolay mıydı?",
               o: ["Evet, hemen buldum",
@@ -335,18 +335,13 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "leadgrp", title: "Modül kontrolü: Lead the group",
-          intro: "Dört kısa soru. Hepsini cevaplayın, sonra kontrol edin. %{pct} gerekiyor.",
+          intro: "Üç kısa soru. Hepsini cevaplayın, sonra kontrol edin. %{pct} gerekiyor.",
           fail: "❌ {right}/{total} doğru. Açıklamaya ve videoya bir kez daha göz atıp tekrar deneyin.",
           questions: [
             { q: "Herkesin sizi takip etmesini istiyorsunuz. Bunu hangi sırayla yaparsınız?",
               o: ["Lead the group’u açar, sonra öğrencilerden Assignments’ı açmalarını istersiniz",
                   "Assignments’ı ve bir kartı açar, sonra çubuktaki Lead the group’a tıklarsınız",
                   "Ekranınızı paylaşır, sonra herkese kartın bağlantısını gönderirsiniz"],
-              a: 1 },
-            { q: "Lead the group açık. Öğrencilerinizden Assignments sekmesini açmalarını ister misiniz?",
-              o: ["Evet, yoksa açtığınız kartı göremezler",
-                  "Hayır, sizin açık olanı otomatik olarak görürler",
-                  "Yalnızca derse geç katılan öğrencilerden"],
               a: 1 },
             { q: "Lead the group açıkken yerleşik Studio’da bir şey çiziyorsunuz. Öğrencileriniz ne görür?",
               o: ["Çiziminiz aynı anda onların Studio’sunda da belirir",
@@ -494,18 +489,16 @@ window.EM2 = {
           o: ["✅ Hazırlığımın parçası", "❌ Parçası değil"],
           fail: "❌ {right}/{total} doğru. Yukarıdaki rutine bir kez daha göz atıp tekrar deneyin.",
           questions: [
-            { q: "BO’da grubumun kursunu, sonra dersi açmak", a: 0 },
+            { q: "Grubumun hangi kursu aldığını kontrol etmek ve doğru ID’yi incelemek", a: 0 },
             { q: "Dersi göstermek için slayt sunumu hazırlamak", a: 1 },
-            { q: "Kart 1’i okumak: ana sonuç, zaman kuralı, teknik çözümler", a: 0 },
             { q: "Ders kılavuzunu Wiki’de aramak", a: 1 },
             { q: "Her kartın Teacher notes’unu okumak", a: 0 },
             { q: "Her kartı kelimesi kelimesine ezberlemek", a: 1 },
-            { q: "Dersin tamamını bir öğrenci gibi kendim yapmak", a: 0 },
+            { q: "Gerçek dersten önce dersi bir öğrenci gibi yaparak pratik etmek", a: 0 },
             { q: "Öğrencilere etkinliklerin cevaplarını göndermek", a: 1 },
             { q: "Yedeğin veya hazır çözümün nerede olduğunu bilmek", a: 0 },
             { q: "Öğrencilerin merakını uyandırmak için sonraki dersi okumak", a: 0 },
             { q: "Kursta varsa, Teacher notes’taki ders videosunu izlemek", a: 0 },
-            { q: "Tarayıcımın otomatik çevirisini kapatmak", a: 0 },
             { q: "Her öğrencinin kopyalaması için proje fikrimi hazırlamak", a: 1 }
           ]}
       ],

@@ -202,9 +202,9 @@
   // and ask YouTube to show its captions in the training's language.
   const LG = C.lang || 'en';
   const vsrc = s => (LG !== 'en' && /youtube(-nocookie)?\.com\/embed\//.test(s)) ? s + (s.indexOf('?') >= 0 ? '&' : '?') + 'cc_load_policy=1&cc_lang_pref=' + LG + '&hl=' + LG : s;
-  const subs = () => LG !== 'en' && U.subsTip ?`<div class="subs-tip"><span>💬</span><div>${U.subsTip}</div></div>` : '';
+  const subs = b => LG !== 'en' && U.subsTip && !(b && b.native) ?`<div class="subs-tip"><span>💬</span><div>${U.subsTip}</div></div>` : '';
   const withLang = src => LG === 'en' ? src : src + (src.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + LG;
-  B.video = b => `${subs()}<figure class="vid"><div class="vframe"><iframe src="${vsrc(b.src)}" title="${esc(b.title)}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>
+  B.video = b => `${subs(b)}<figure class="vid"><div class="vframe"><iframe src="${vsrc(b.src)}" title="${esc(b.title)}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>
     <figcaption><b>🎬 ${b.title}</b>${b.note ? ` · ${b.note}` : ''}${b.open ? ` · <a href="${b.open}" target="_blank" rel="noopener">${b.openText || U.videoOpen}</a>` : ''}</figcaption>
     ${b.list ? `<ul class="vlist">${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</figure>`;
   // Short real clips of the platform (muted, looping)

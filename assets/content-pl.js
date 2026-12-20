@@ -191,18 +191,18 @@ window.EM2 = {
     { id: "practice", t: "Ćwiczenie: znajdź lekcję w BO", k: "10 min",
       bridge: "Twoja kolej! Tym razem bez przewodnika: znajdź samodzielnie materiał lekcji w BO.",
       exp: [
-        { t: "html", html: "<p>Tutaj masz kopię BO, dokładnie taką, jaką zobaczysz w pracy. Otwiera się w oknie wewnątrz szkolenia i są w niej trzy kursy w nowym formacie. Wyobraź sobie, że właśnie dostajesz nową grupę: uczy się <b>Vibe Coding</b>.</p><div class=\"goal\">🎯 Twoje zadanie: znajdź materiał <b>Lekcji 1 kursu Vibe Coding</b> (kurs <b>[2331] Vibe Coding … [Poland]</b>) i przeczytaj jej Teacher notes.</div><ul><li>Skorzystaj z tego, co pokazano w filmie w kroku 2. Dasz radę!</li><li>Gdy otworzysz właściwy materiał, pojawi się komunikat.</li><li>Potem swobodnie przejrzyj dwa pozostałe kursy: <b>Code & Game lvl 1</b> i <b>Game Studio Camp</b> (ma moduł Pixel Art). Otwórz w każdym z nich jakąś lekcję i porównaj jej Teacher notes z notatkami Vibe Coding.</li><li>Zamknij okno przyciskiem <b>✕ Zamknij</b> i odpowiedz na sprawdzian modułu.</li></ul>" }
+        { t: "html", html: "<p>Tutaj masz kopię BO, dokładnie taką, jaką zobaczysz w pracy. Otwiera się w oknie wewnątrz szkolenia.</p><div class='goal'>🎯 W tym ćwiczeniu właśnie dostajesz grupę z kursem w nowym formacie: <b>Vibe Coding</b>, więc twoim zadaniem jest znaleźć notatki, z którymi poprowadzisz <b>Lekcję 1</b>. Przećwicz to w symulatorze poniżej.</div><ul><li>Skorzystaj z tego, co pokazano w filmie w kroku 2. Dasz radę!</li><li>Gdy otworzysz właściwy materiał, pojawi się komunikat.</li><li>Przeczytaj Teacher notes, zamknij okno przyciskiem <b>✕ Zamknij</b> i odpowiedz na sprawdzian modułu.</li></ul>" }
       ],
       you: [
         { t: "boSim", flag: "boFound", msg: "bo-lesson-found", src: "bo-copy/index.html", e: "🗂️", badge: "BO",
           title: "BO: znajdź materiał lekcji",
-          text: "Kopia prawdziwego BO. Znajdź Lekcję 1 kursu Vibe Coding i przeczytaj jej Teacher notes, a potem przejrzyj dwa pozostałe kursy: około 10 minut.",
+          text: "Kopia prawdziwego BO. Znajdź Lekcję 1 kursu Vibe Coding i przeczytaj jej Teacher notes.",
           doneText: "✅ Materiał lekcji znaleziony", todoText: "○ Znajdź materiał lekcji w BO",
           winTodo: "🎯 Znajdź materiał Lekcji 1 kursu Vibe Coding i przeczytaj jej Teacher notes. Gdy go znajdziesz, pojawi się komunikat.",
-          winDone: "✅ Jest! Przeczytaj Teacher notes, przejrzyj dwa pozostałe kursy, a potem zamknij to okno przyciskiem ✕ Zamknij i odpowiedz na sprawdzian modułu." },
+          winDone: "✅ Jest! Przeczytaj Teacher notes, a potem zamknij to okno przyciskiem ✕ Zamknij i odpowiedz na sprawdzian modułu." },
         { t: "check", id: "bo", needs: "boFound", title: "Sprawdzian modułu: znajdowanie i przygotowanie lekcji",
           intro: "Pięć krótkich pytań o to, co udało ci się znaleźć w BO. Odpowiedz na wszystkie, a potem sprawdź. Potrzebujesz {pct}%.",
-          fail: "❌ Poprawnych odpowiedzi: {right}/{total}. Otwórz jeszcze raz BO, przejrzyj notatki trzech kursów i spróbuj ponownie.",
+          fail: "❌ Poprawnych odpowiedzi: {right}/{total}. Otwórz jeszcze raz BO, przeczytaj Teacher notes lekcji i spróbuj ponownie.",
           questions: [
             { survey: true, q: "Czy łatwo było znaleźć materiał lekcji w BO?",
               o: ["Tak, udało się od razu",
@@ -334,18 +334,13 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "leadgrp", title: "Sprawdzian modułu: Lead the group",
-          intro: "Cztery szybkie pytania. Odpowiedz na wszystkie, a potem sprawdź. Potrzebujesz {pct}%.",
+          intro: "Trzy szybkie pytania. Odpowiedz na wszystkie, a potem sprawdź. Potrzebujesz {pct}%.",
           fail: "❌ Poprawnych odpowiedzi: {right}/{total}. Przejrzyj jeszcze raz wyjaśnienie i film, a potem spróbuj ponownie.",
           questions: [
             { q: "Chcesz, żeby wszyscy za tobą podążali. W jakiej kolejności to robisz?",
               o: ["Włączasz Lead the group, potem prosisz uczniów o Zadania",
                   "Otwierasz Zadania i kartę, potem klikasz Lead the group",
                   "Udostępniasz ekran, potem wysyłasz wszystkim link do karty"],
-              a: 1 },
-            { q: "Lead the group jest włączone. Czy prosisz uczniów, żeby otworzyli zakładkę Zadania?",
-              o: ["Tak, inaczej nie zobaczą karty, którą otwierasz",
-                  "Nie, automatycznie widzą to, co masz otwarte",
-                  "Tylko uczniów, którzy dołączyli do lekcji później"],
               a: 1 },
             { q: "Przy włączonym Lead the group rysujesz coś we wbudowanym Studio. Co widzą uczniowie?",
               o: ["Twój rysunek pojawia się też w ich Studio",
@@ -493,18 +488,16 @@ window.EM2 = {
           o: ["✅ Część mojego przygotowania", "❌ Nie jest jego częścią"],
           fail: "❌ Poprawnych odpowiedzi: {right}/{total}. Przejrzyj jeszcze raz rutynę powyżej i spróbuj ponownie.",
           questions: [
-            { q: "Otworzyć w BO kurs mojej grupy, a potem lekcję", a: 0 },
+            { q: "Sprawdzić, jaki kurs ma moja grupa, i przejrzeć właściwe ID", a: 0 },
             { q: "Przygotować prezentację ze slajdami do pokazania lekcji", a: 1 },
-            { q: "Przeczytać kartę 1: główny rezultat, zasada „mało czasu”, rozwiązania problemów technicznych", a: 0 },
             { q: "Szukać podręcznika lekcji na Wiki", a: 1 },
             { q: "Przeczytać Teacher notes każdej karty", a: 0 },
             { q: "Nauczyć się każdej karty na pamięć, słowo po słowie", a: 1 },
-            { q: "Samodzielnie przejść całą lekcję, tak jak uczeń", a: 0 },
+            { q: "Przećwiczyć lekcję, przechodząc ją jak uczeń, przed prawdziwymi zajęciami", a: 0 },
             { q: "Wysłać uczniom odpowiedzi do aktywności", a: 1 },
             { q: "Wiedzieć, gdzie jest projekt zapasowy lub gotowe rozwiązanie", a: 0 },
             { q: "Przeczytać następną lekcję, żeby wzbudzić ciekawość uczniów", a: 0 },
             { q: "Obejrzeć film o lekcji w Teacher notes, jeśli kurs go ma", a: 0 },
-            { q: "Wyłączyć automatyczne tłumaczenie w przeglądarce", a: 0 },
             { q: "Przygotować własny pomysł na projekt, który skopiuje każdy uczeń", a: 1 }
           ]}
       ],

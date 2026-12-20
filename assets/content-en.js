@@ -192,18 +192,18 @@ window.EM2 = {
     { id: "practice", t: "Practice: find a lesson in the BO", k: "10 min",
       bridge: "Your turn! No guide this time: find the material of a lesson in the BO on your own.",
       exp: [
-        { t: "html", html: "<p>Here you have a copy of the BO, exactly as you’ll see it in your work. It opens in a window inside the training, with three courses in the new format. Imagine you’ve just got a new group: they study <b>Vibe Coding</b>.</p><div class=\"goal\">🎯 Your task: find the material of <b>Lesson 1 of Vibe Coding</b> (the course <b>[2328] Vibe Coding … [test]</b>) and read its Teacher notes.</div><ul><li>Use what you saw in the video of step 2. You can do it!</li><li>When you open the right material, a message tells you.</li><li>Then explore freely the other two courses, <b>Code & Game lvl 1</b> and <b>Game Studio Camp</b> (it has a Pixel Art module). Open a lesson in each and compare their Teacher notes with the ones of Vibe Coding.</li><li>Close the window with <b>✕ Close</b> and answer the module check.</li></ul>" }
+        { t: "html", html: "<p>Here you have a copy of the BO, exactly as you’ll see it in your work. It opens in a window inside the training.</p><div class='goal'>🎯 In this activity you’ve just got a group with a course in the new format: <b>Vibe Coding</b>. So it’s your turn to find the notes you’ll teach <b>Lesson 1</b> with. Practise it in the simulator below.</div><ul><li>Use what you saw in the video of step 2. You can do it!</li><li>When you open the right material, a message tells you.</li><li>Read the Teacher notes, close the window with <b>✕ Close</b> and answer the module check.</li></ul>" }
       ],
       you: [
         { t: "boSim", flag: "boFound", msg: "bo-lesson-found", src: "bo-copy/index.html", e: "🗂️", badge: "The BO",
           title: "BO: find the lesson material",
-          text: "A copy of the real BO. Find Lesson 1 of Vibe Coding and read its Teacher notes, then explore the other two courses: about 10 minutes.",
+          text: "A copy of the real BO. Find Lesson 1 of Vibe Coding and read its Teacher notes.",
           doneText: "✅ You found the lesson material", todoText: "○ Find the lesson material in the BO",
           winTodo: "🎯 Find the material of Lesson 1 of Vibe Coding and read its Teacher notes. When you find it, a message appears.",
-          winDone: "✅ You found it! Read the Teacher notes, explore the other two courses, then close this window with ✕ Close and answer the module check." },
+          winDone: "✅ You found it! Read the Teacher notes, then close this window with ✕ Close and answer the module check." },
         { t: "check", id: "bo", needs: "boFound", title: "Module check: finding and preparing the lesson",
           intro: "Five short questions about what you found in the BO. Answer all of them, then check. You need {pct}%.",
-          fail: "❌ {right}/{total} correct. Open the BO again, look at the notes of the three courses and try once more.",
+          fail: "❌ {right}/{total} correct. Open the BO again, read the Teacher notes of the lesson and try once more.",
           questions: [
             { survey: true, q: "Was it easy to find the lesson material in the BO?",
               o: ["Yes, I found it right away",
@@ -335,18 +335,13 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "leadgrp", title: "Module check: Lead the group",
-          intro: "Four quick questions. Answer all of them, then check. You need {pct}%.",
+          intro: "Three quick questions. Answer all of them, then check. You need {pct}%.",
           fail: "❌ {right}/{total} correct. Have another look at the explanation and the video, and try once more.",
           questions: [
             { q: "You want everyone to follow you. In which order do you do it?",
               o: ["Turn on Lead the group, then ask students to open Assignments",
                   "Open Assignments and a card, then click Lead the group in the bar",
                   "Share your screen, then send everyone the link of the card"],
-              a: 1 },
-            { q: "Lead the group is on. Do you ask your students to open the Assignments tab?",
-              o: ["Yes, or they won’t see the card you open",
-                  "No, they automatically see what you have open",
-                  "Only students who joined the lesson late"],
               a: 1 },
             { q: "With Lead the group on, you draw something in the built-in Studio. What do your students see?",
               o: ["Your drawing appears in their Studio too",
@@ -494,18 +489,16 @@ window.EM2 = {
           o: ["✅ Part of my preparation", "❌ Not part of it"],
           fail: "❌ {right}/{total} correct. Have another look at the routine above and try again.",
           questions: [
-            { q: "Open the course of my group in the BO, then the lesson", a: 0 },
+            { q: "Check which course my group has and study the right ID", a: 0 },
             { q: "Prepare a slide presentation to show the lesson", a: 1 },
-            { q: "Read card 1: main result, short-on-time rule, tech fixes", a: 0 },
             { q: "Look for the lesson manual in the Wiki", a: 1 },
             { q: "Read the Teacher notes of every card", a: 0 },
             { q: "Learn every card by heart, word by word", a: 1 },
-            { q: "Do the whole lesson myself, as a student would", a: 0 },
+            { q: "Practice the lesson by doing it as a student would, before the real lesson", a: 0 },
             { q: "Send the students the answers of the activities", a: 1 },
             { q: "Know where the backup or ready solution is", a: 0 },
             { q: "Read the next lesson, to make students curious", a: 0 },
             { q: "Watch the lesson video in the Teacher notes, if the course has one", a: 0 },
-            { q: "Turn off the automatic translation of my browser", a: 0 },
             { q: "Prepare my own idea for the project, for every student to copy", a: 1 }
           ]}
       ],
