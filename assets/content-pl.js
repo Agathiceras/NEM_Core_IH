@@ -36,7 +36,7 @@ window.EM2 = {
     done: "Gotowe",
     keyTakeaway: "Najważniejsza myśl:",
     howTitle: "Każdy krok działa tak samo",
-    outcomesTitle: "Po tym szkoleniu będziesz umieć:",
+    outcomesTitle: "Po tym szkoleniu będziesz w stanie:",
     secs: {
       exp: ["💡", "Wyjaśnienie", "Co musisz wiedzieć"],
       ex:  ["👀", "Przykład", "Zobacz to w prawdziwej lekcji"],
@@ -120,7 +120,7 @@ window.EM2 = {
 
   /* Ankieta początkowa (strona powitalna): „Zaczynamy” otwiera się po jej wysłaniu */
   surveys: {
-    start: { id: "start", identity: true, e: "👋", title: "Zanim zaczniesz: krótkie pytania o ciebie",
+    start: { id: "start", identity: true, e: "👋", title: "Zanim zaczniesz: krótka weryfikacja",
       intro: "Twój e-mail i trzy krótkie pytania. Nie ma dobrych ani złych odpowiedzi: pomagają nam lepiej cię wspierać.",
       questions: [
         { id: "feeling", type: "choice", q: "Jak czujesz się teraz w związku z prowadzeniem zajęć w nowym formacie lekcji?",
@@ -321,8 +321,8 @@ window.EM2 = {
       ],
       key: "Testy zapisują się same. Zanim zamkniesz lekcję, zawsze zapytaj: <b>„Czy wszyscy oddali swój projekt?”</b>" },
 
-    /* ================= 6 · W Classroom: Lead the group ================= */
-    { id: "lead", t: "W Classroom: Lead the group", k: "6 min",
+    /* ================= 6 · W Classroom: Poprowadź grupę ================= */
+    { id: "lead", t: "W Classroom: Poprowadź grupę", k: "6 min",
       bridge: "Wiesz już, gdzie jest materiał i jak zapisuje się praca uczniów. Zobaczmy teraz, jak lekcja wygląda w Classroom.",
       exp: [
         { t: "html", html: "<p class=\"bigq\">❓ Skoro cały materiał jest w BO, co dzieje się w Classroom? Czy nadal używam prezentacji?</p><p><b>Koniec ze slajdami.</b> Cała lekcja jest w Classroom w zakładce <b>Zadania</b> (Assignments), z kartami, wyjaśnieniami i aktywnościami.</p><p>A żeby wszyscy podążali za tobą, tak jak przy prezentacji, Classroom ma na swoim pasku przycisk <b>Lead the group</b>. Zawsze w tej kolejności:</p><ol class=\"do\"><li><b>Najpierw</b> otwórz zakładkę <b>Zadania</b> i otwórz jedną z kart.</li><li><b>Potem</b> kliknij przycisk <b>Lead the group</b> na pasku Classroom.</li><li>Od tej chwili uczniowie <b>automatycznie</b> widzą to, co masz otwarte, a każdy pracuje w swojej kopii. Nie musisz ich prosić, żeby cokolwiek otwierali albo włączali.</li></ol><ul><li>Uczeń, który dołącza później, trafia od razu do karty, którą masz otwartą.</li><li>Obok każdego imienia widzisz, kto za tobą podąża, a kto pracuje samodzielnie.</li><li>Uczeń może kliknąć <b>Work independently</b> i wrócić przyciskiem <b>Return</b>.</li><li>Uczniowie nigdy nie widzą twoich Teacher notes.</li></ul>" },

@@ -58,10 +58,10 @@ window.EM2 = {
     answered: "{n}/{total} risposte",
     retry: "↺ Riprova",
     checkPass: "✅ {right}/{total} corrette. Ottimo lavoro!",
-    checkFail: "❌ {right}/{total} corrette. Ti serve il {pct}%. Rivedi il contenuto qui sopra e riprova.",
+    checkFail: "❌ {right}/{total} corrette. Per superare la verifica devi ottenere almeno il {pct}%. Rivedi il contenuto qui sopra e riprova.",
     checkLocked: "🔒 Prima trova il materiale della lezione nel BO.",
     surveyTag: "La tua opinione · nessuna risposta sbagliata",
-    lockRule: "Ogni passo si apre quando risolvi “Tocca a te” del passo precedente.",
+    lockRule: "Per passare alla sezione successiva, completa l’attività «Tocca a te».",
     lockedNext: "Risolvi “Tocca a te” per aprire il passo successivo.",
     lockedStep: "🔒 Questo passo si apre quando risolvi “Tocca a te” del passo precedente.",
     startLocked: "Rispondi al sondaggio qui sopra per iniziare la formazione.",
@@ -85,13 +85,13 @@ window.EM2 = {
     menuHide: "Nascondi il menu: il contenuto usa tutto lo schermo",
     menuShow: "Mostra il menu",
     reviewMode: "Modalità revisione",
-    reviewTip: "Ogni passo è aperto e ogni verifica è già completata con le risposte giuste, così puoi rivedere il contenuto liberamente. Non si salva né si invia nulla all’LMS.",
+    reviewTip: "Puoi consultare tutte le sezioni e vedere le risposte corrette delle verifiche. In questa modalità i tuoi progressi non vengono salvati né inviati all’LMS.",
     videoOpen: "Apri in una nuova scheda ↗",
     devLink: "🛠 Sviluppatore",
     devAll: "Segna tutto come fatto",
     // Shown above every video in the translated versions only (the videos are in English).
     // Say which language to choose: the language of this file.
-    subsTip: "<b>Il video è in inglese.</b> Attiva i sottotitoli automatici: clicca su <b>CC</b> (o su ⚙️ → Sottotitoli → Traduci automaticamente) e scegli <b>Italiano</b>.",
+    subsTip: "<b>Il video è in inglese.</b> Se il lettore lo consente, attiva i sottotitoli con <b>CC</b>. Per tradurli in italiano, apri ⚙️ → Sottotitoli → Traduci automaticamente e seleziona <b>Italiano</b>.",
     // Start survey: who you are (goes with your answers to the results sheet)
     emailLabel: "La tua e-mail aziendale di Kodland",
     emailPlaceholder: "nome.cognome@kodland.org",
@@ -106,7 +106,7 @@ window.EM2 = {
   intro: {
     kicker: "Formazione per tutor",
     title: "Insegnare con la lezione nel BO",
-    lead: "Ti diamo il benvenuto! I corsi nel nuovo formato funzionano in modo un po’ diverso: non c’è il manuale sulla Wiki e non c’è la presentazione, perché tutta la lezione vive nel BO. In circa 75 minuti ti mostriamo dove trovarla, come prepararla, come guidarla in Classroom, come imparano i tuoi studenti in questo formato e come creano in Kodland Sparks. E metterai tutto in pratica in prima persona, passo dopo passo.",
+    lead: "Ti diamo il benvenuto! I corsi nel nuovo formato funzionano in modo un po’ diverso: non c’è il manuale sulla Wiki e non c’è la presentazione, perché trovi tutta la lezione nel BO. In circa 75 minuti ti mostriamo dove trovarla, come prepararla, come guidarla in Classroom, come imparano i tuoi studenti in questo formato e come creano in Kodland Sparks. E metterai tutto in pratica in prima persona, passo dopo passo.",
     meta: ["⏱ Circa 75 min", "10 passi", "Pratica nel BO, in Sparks e in Classroom", "Brevi verifiche dei moduli", "2 sondaggi brevi"],
     outcomes: [
       "Trovare e preparare qualsiasi lezione nel BO, con le Teacher notes come guida",
@@ -136,20 +136,20 @@ window.EM2 = {
   steps: [
     /* ================= 1 ================= */
     { id: "bo", t: "Dalla Wiki al BO", k: "5 min",
-      bridge: "Partiamo dal cambiamento più grande: dove vive ora la lezione, e perché.",
+      bridge: "Partiamo dal cambiamento più importante: dove trovi ora il materiale della lezione e perché è stato spostato.",
       exp: [
         { t: "html", html: "<p>Finora la tua lezione era divisa in più posti: il <b>manuale sulla Wiki</b> per te e, nel BO, la <b>presentazione</b> che condividevi sullo schermo, i materiali del corso e le istruzioni per gli studenti. Nel nuovo formato non ci sono né il manuale sulla Wiki né la presentazione, ed è voluto: non manca niente.</p>" },
         { t: "ba", before: ["Prima", ["Prima trovavi tutto nel BO, ma ti mandava in posti diversi: le istruzioni per tenere la lezione ti portavano sulla <b>Wiki</b>, e la presentazione con la teoria su <b>Google Slides</b>", "Tu condividevi lo schermo e i tuoi studenti guardavano", "Perché le attività risultassero completate, dovevi dire ai tuoi studenti di cliccare su <b>Submit</b>"], "media/With_Wiki.png"],
                    now: ["Ora", ["Tutto il contenuto della lezione è dentro gli <b>assignments</b>. Niente presentazione, niente manuali sulla Wiki", "Al posto della Wiki ora hai le <b>Teacher notes</b> dentro gli assignments, e le vedi solo tu", "Al posto di mostrare Google Slides ora usi un pulsante, <b>Lead the group</b> (più avanti vedrai come funziona): i tuoi studenti vedono le tue schede e seguono la lezione", "Le risposte ai test vengono <b>salvate e valutate automaticamente</b>. Solo un link o il file di un progetto richiede il pulsante <b>Submit</b>"], "media/With_BO.png"] },
-        { t: "html", html: "<p><b>Perché è una buona notizia per te</b></p><ul><li><b>Tutto in un unico posto.</b> La tua guida sta accanto all’attività di cui parla.</li><li><b>I tuoi studenti fanno, non guardano soltanto.</b> Tutti lavorano nella scheda, quindi la lezione è pratica fin dal primo minuto.</li><li><b>Il loro lavoro conta.</b> Quello che gli studenti fanno nelle schede viene salvato nei loro esercizi in classe e a casa.</li><li><b>Sempre aggiornato.</b> Quando il team del corso migliora una scheda, vedi subito la nuova versione.</li></ul>" }
+        { t: "html", html: "<p><b>Perché è una buona notizia per te</b></p><ul><li><b>Tutto in un unico posto.</b> La tua guida sta accanto all’attività di cui parla.</li><li><b>I tuoi studenti partecipano attivamente.</b> Tutti lavorano nella scheda, quindi la lezione è pratica fin dal primo minuto.</li><li><b>Il loro lavoro conta.</b> Le attività svolte nelle schede vengono salvate nelle sezioni dedicate al lavoro in classe e ai compiti a casa.</li><li><b>Sempre aggiornato.</b> Quando il team del corso migliora una scheda, vedi subito la nuova versione.</li></ul>" }
       ],
       ex: [
-        { t: "callout", kind: "tip", e: "👆", html: "Provalo nell’esempio: clicca su <b>👩‍🏫 Cosa vedi tu</b> e su <b>🧒 Cosa vede lo studente</b> e confronta come vedi la scheda <b>tu</b> e come la vede il tuo <b>studente</b> in Classroom." },
+        { t: "callout", kind: "tip", e: "👆", html: "Provalo nell’esempio: clicca su <b>👩‍🏫 Cosa vedi tu</b> e su <b>🧒 Cosa vede lo studente</b> per confrontare la <b>tua</b> vista della scheda in Classroom con quella dello <b>studente</b>." },
         { t: "bocard", task: 4, mode: "both", cap: "Una scheda, due viste: tu vedi in alto le Teacher notes, il tuo studente vede solo l’attività." }
       ],
       you: [
         { t: "check", id: "wiki", title: "Verifica del modulo: dalla Wiki al BO",
-          intro: "Tre domande veloci. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Tre domande veloci. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Rivedi la spiegazione qui sopra e riprova.",
           questions: [
             { q: "Stai preparando una lezione nel nuovo formato e non trovi né il manuale sulla Wiki né la presentazione. Cosa succede?",
@@ -169,7 +169,7 @@ window.EM2 = {
               a: 0 }
           ]}
       ],
-      key: "Niente Wiki, niente slide: la lezione <b>sono</b> le schede nel BO, e la tua guida è <b>dentro</b> di esse." },
+      key: "Trovi tutta la lezione nelle <b>schede del BO</b>. Ogni scheda contiene anche le <b>indicazioni per il tutor</b>." },
 
     /* ================= 2 ================= */
     { id: "find", t: "Prepara la lezione", k: "6 min",
@@ -180,7 +180,7 @@ window.EM2 = {
         { t: "video", src: "https://drive.google.com/file/d/15FygE2GD1DvcpDvNTQdJsFP9LQry-q15/preview",
           title: "Come trovare il materiale della lezione nel BO",
           list: ["Apri nel BO il corso del tuo gruppo.",
-                 "Apri la lezione: le sue schede <b>sono</b> la lezione.",
+                 "Apri la lezione: trovi <b>tutto il materiale</b> nelle schede.",
                  "Inizia dalla scheda 1: contiene le note per tutta la lezione. Nell’esempio vedi il risultato principale, il percorso della lezione, “Poco tempo” e “Se la tecnologia non funziona”; il tuo corso potrebbe organizzarle in modo un po’ diverso."] },
         { t: "callout", kind: "tip", e: "🎬", html: "<b>Alcuni corsi hanno anche un video nelle Teacher notes</b> che spiega la lezione. Non tutti i corsi nel nuovo formato ce l’hanno: se la tua lezione lo ha, guardalo mentre ti prepari. È il modo più veloce per capire la lezione prima di passare alle schede." },
         { t: "callout", kind: "warn", e: "⚠️", html: "Apri sempre il corso del <b>tuo</b> gruppo, nella lingua del tuo gruppo." },
@@ -202,7 +202,7 @@ window.EM2 = {
           winTodo: "🎯 Trova il materiale della Lezione 1 di Vibe Coding e leggi le sue Teacher notes. Quando lo trovi, compare un messaggio.",
           winDone: "✅ Trovato! Leggi le Teacher notes, poi chiudi questa finestra con ✕ Chiudi e rispondi alla verifica del modulo." },
         { t: "check", id: "bo", needs: "boFound", title: "Verifica del modulo: trovare e preparare la lezione",
-          intro: "Cinque brevi domande su ciò che hai trovato nel BO. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Cinque brevi domande su ciò che hai trovato nel BO. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Riapri il BO, leggi le Teacher notes della lezione e riprova.",
           questions: [
             { survey: true, q: "È stato facile trovare il materiale della lezione nel BO?",
@@ -251,7 +251,7 @@ window.EM2 = {
         { t: "qa", items: [
           ["🖥 Mostra prima", "“Cosa mostro sul mio schermo prima che lo facciano i miei studenti?”"],
           ["❓ Verifica", "“Cosa chiedo per capire se hanno capito?”"],
-          ["🤝 Problemi comuni", "“Il mio studente vede questo problema: cosa faccio?”"],
+          ["🤝 Problemi comuni", "“Lo studente ha questo problema: come lo aiuto?”"],
           ["🧯 Piano B", "“Lo strumento o l’AI non risponde: come continua a lavorare il mio studente?”"]
         ]}
       ],
@@ -260,7 +260,7 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "notes", title: "Verifica del modulo: le note di ogni scheda",
-          intro: "Due domande dalle tue lezioni. Rispondi a entrambe e poi controlla. Ti serve il {pct}%.",
+          intro: "Due domande dalle tue lezioni. Rispondi a entrambe e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Rivedi la spiegazione qui sopra e riprova.",
           questions: [
             { q: "Quali parti trovi nelle note di una scheda in ogni corso?",
@@ -282,8 +282,8 @@ window.EM2 = {
     { id: "submit", t: "Due tipi di attività", k: "6 min",
       bridge: "Prima di lasciare le schede: ciò che gli studenti fanno al loro interno deve essere salvato. Ecco come funziona.",
       exp: [
-        { t: "html", html: "<p>Le schede hanno <b>due tipi di attività</b>, e ognuno si salva in modo diverso:</p>" },
-        { t: "ba", before: ["✅ Si salva automaticamente", ["Test: scelte, ordinamento, abbinamento, trascina e rilascia, liste di controllo", "Si salva e si valuta da solo: il risultato appare nell’angolo in alto a destra", "<b>Nessun pulsante Submit</b>"]],
+        { t: "html", html: "<p>Le schede contengono <b>due tipi di attività</b>, che si salvano in modi diversi:</p>" },
+        { t: "ba", before: ["✅ Si salva automaticamente", ["Test: risposte a scelta, esercizi di ordinamento, abbinamento e trascinamento, liste di controllo", "Si salva e si valuta da solo: il risultato appare nell’angolo in alto a destra", "<b>Nessun pulsante Submit</b>"]],
                    now: ["📤 Serve Submit", ["Un <b>link</b> o il <b>file di un progetto</b>", "Lo studente clicca sul pulsante blu <b>Submit</b>, proprio accanto al campo", "<b>Senza Submit non si salva nulla</b>, anche se il lavoro è fatto sullo schermo"]] },
         { t: "html", html: "<p>Il progetto è il cuore della lezione, quindi assicurati che <b>ogni</b> studente lo consegni. E ricorda: nelle lezioni in cui i tuoi studenti pubblicano un progetto in Kodland Sparks, pubblicare <b>non</b> significa consegnare. Incollano il link nella scheda e cliccano su <b>Submit</b>.</p>" }
       ],
@@ -291,7 +291,7 @@ window.EM2 = {
         { t: "html", html: "<p><b>1. La piattaforma reale.</b> Questo è ciò che vedono i tuoi studenti nelle loro schede:</p>" },
         { t: "clips", items: [
           { src: "media/result_good_EM.mp4", tag: "✅ Si salva automaticamente", cls: "ok", cap: "Le tessere al posto giusto si illuminano. Il risultato appare nell’angolo in alto a destra." },
-          { src: "media/result_bad_EM.mp4", tag: "🔁 Si verifica da sola", cls: "ok", cap: "Ogni risposta si verifica da sola: il risultato si aggiorna da solo, senza Submit." },
+          { src: "media/result_bad_EM.mp4", tag: "🔁 Verifica automatica", cls: "ok", cap: "Le risposte vengono verificate in automatico. Il risultato si aggiorna senza premere Submit." },
           { src: "media/send_bottom.mp4", tag: "📤 Serve Submit", cls: "ko", cap: "Un link o il file di un progetto: solo il pulsante accanto al campo (<b>Submit</b> o <b>Send</b>) lo consegna: “Accepted”." }
         ]},
         { t: "html", html: "<p><b>2. Ora provalo tu</b>, come studente, in una scheda come quella reale:</p>" },
@@ -300,11 +300,11 @@ window.EM2 = {
       sub: { ex: "Prima la piattaforma reale, poi provalo" },
       you: [
         { t: "check", id: "submit", title: "Verifica del modulo: due tipi di attività",
-          intro: "Tre situazioni dalle tue lezioni. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Tre situazioni dalle tue lezioni. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Riprova la scheda qui sopra e fai un altro tentativo.",
           questions: [
             { q: "Tutti i tuoi studenti hanno incollato sullo schermo il link del loro progetto, ma il giorno dopo nessun progetto c’è. Perché?",
-              o: ["L’attività della scheda era rotta",
+              o: ["L’attività nella scheda non funzionava",
                   "Nessuno ha cliccato su Submit per consegnarlo",
                   "Il tutor ha chiuso la lezione troppo presto"],
               a: 1 },
@@ -335,7 +335,7 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "leadgrp", title: "Verifica del modulo: Lead the group",
-          intro: "Tre domande veloci. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Tre domande veloci. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Rivedi la spiegazione e il video, e riprova.",
           questions: [
             { q: "Vuoi che tutti ti seguano. In che ordine lo fai?",
@@ -389,7 +389,7 @@ window.EM2 = {
       sub: { ex: "Una lezione reale" },
       you: [
         { t: "check", id: "learn", title: "Verifica del modulo: come imparano i tuoi studenti",
-          intro: "Tre situazioni dalle tue lezioni. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Tre situazioni dalle tue lezioni. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Rivedi la spiegazione qui sopra e riprova.",
           questions: [
             { q: "Uno studente scrive: “Il mio progetto non funziona più, me lo sistemi?” Cosa fai per prima cosa?",
@@ -415,13 +415,13 @@ window.EM2 = {
     { id: "sparks", t: "Kodland Sparks: dove gli studenti creano", k: "10 min",
       bridge: "Una novità di questo formato: i progetti che i tuoi studenti pubblicano finiscono in un nuovo spazio, <b>Kodland Sparks</b>. Lì non si limitano a pubblicare: possono anche creare quasi ogni tipo di progetto di codice o multimediale, direttamente lì. In questo passo imparerai a muoverti in Kodland Sparks, come si pubblica un progetto e come i tuoi studenti lo condividono.",
       exp: [
-        { t: "html", html: "<p><b>Kodland Sparks</b> è la piattaforma dove i tuoi studenti <b>costruiscono</b> i loro progetti, li <b>pubblicano</b> e ricevono feedback dai compagni e da un mentore AI. Lì vive anche il loro portfolio di tutto il corso. Le schede della lezione dicono ai tuoi studenti <b>quando</b> andare su Sparks, e il lavoro vero e proprio si svolge lì.</p>" },
+        { t: "html", html: "<p><b>Kodland Sparks</b> è la piattaforma dove i tuoi studenti <b>costruiscono</b> i loro progetti, li <b>pubblicano</b> e ricevono feedback dai compagni e da un mentore AI. Su Sparks trovano anche il portfolio con i lavori del corso. Le schede della lezione dicono ai tuoi studenti <b>quando</b> andare su Sparks, e il lavoro vero e proprio si svolge lì.</p>" },
         { t: "qa", cols: 2, items: [
           ["🧒 Come entrano i tuoi studenti", "Con <b>Sign in with Kodland</b>. Il login e la password della loro piattaforma Kodland <b>si compilano automaticamente</b>: non devono scrivere niente e non c’è nessuna registrazione a parte."],
           ["👩‍🏫 Come entri tu", "Usi <b>le tue credenziali</b>, diverse da quelle del BO. Te le dà il <b>dipartimento Operations o Teaching</b>. Finché non le hai, il video qui sotto ti mostra cosa c’è dentro."]
         ]},
         { t: "html", html: "<p><b>Cosa fanno i tuoi studenti in Sparks</b></p><ul><li><b>📰 Feed:</b> vedono i progetti dei compagni, reagiscono e leggono il feedback del mentore AI.</li><li><b>📁 I miei progetti:</b> tutto ciò che hanno salvato o pubblicato, in un unico posto.</li><li><b>🎨 Studio:</b> dove costruiscono in classe: giochi e app web, Python, Scratch, pixel art, animazione, musica, skin.</li><li><b>🚀 Pubblica progetto:</b> condividono un progetto finito e scelgono chi può vederlo (anche privato va bene).</li><li><b>🏆 Sfide:</b> compiti con verifica automatica e cristalli come premio.</li><li><b>🤖 Assistente AI:</b> consigli, idee e spiegazioni. L’AI suggerisce, l’autore decide.</li></ul><p>Non ci sono i classici “mi piace”: gli studenti lasciano <b>reazioni</b> e brevi <b>recensioni</b> (impressione generale, punti di forza, cosa migliorare). Le tue recensioni da tutor sono evidenziate.</p>" },
-        { t: "callout", kind: "warn", e: "🔗", html: "<b>Pubblicare in Sparks non è consegnare.</b> Non tutte le lezioni prevedono la pubblicazione: te lo dicono le note della lezione. Quando c’è, i tuoi studenti pubblicano il progetto, poi incollano il link nella scheda della lezione e cliccano su <b>Submit</b>. Sono due passaggi diversi: ricordali entrambi." }
+        { t: "callout", kind: "warn", e: "🔗", html: "<b>Pubblicare in Sparks non è consegnare.</b> Non tutte le lezioni prevedono la pubblicazione: te lo dicono le note della lezione. Quando c’è, i tuoi studenti pubblicano il progetto, poi incollano il link nella scheda della lezione e cliccano su <b>Submit</b>. Ricorda agli studenti di completare entrambi i passaggi." }
       ],
       ex: [
         { t: "callout", kind: "tip", e: "🔄", html: "<b>Sparks viene aggiornato di continuo</b>, quindi ciò che vedi potrebbe essere un po’ diverso dal video. È normale: le parti principali restano le stesse." },
@@ -437,7 +437,7 @@ window.EM2 = {
           winTodo: "🎯 Copia il link del progetto in Sparks, incollalo nella scheda e clicca su Submit. Quando è consegnato, qui compare un messaggio.",
           winDone: "✅ Consegnato! Chiudi questa finestra con ✕ Chiudi e rispondi alla verifica del modulo." },
         { t: "check", id: "sparks", title: "Verifica del modulo: Kodland Sparks",
-          intro: "Cinque domande veloci. Rispondi a tutte e poi controlla. Ti serve il {pct}%.",
+          intro: "Cinque domande veloci. Rispondi a tutte e poi controlla. Per superare la verifica devi ottenere almeno il {pct}%.",
           fail: "❌ {right}/{total} corrette. Rivedi la spiegazione qui sopra e riprova.",
           questions: [
             { q: "Uno studente clicca su “Sign in with Kodland” in Sparks. Cosa deve scrivere?",
@@ -476,7 +476,7 @@ window.EM2 = {
         { t: "html", html: "<p>Non devi imparare la lezione a memoria. Ti basta sapere <b>dove</b> sono le cose e aver fatto tu tutta la lezione.</p>" },
         { t: "routine", items: [
           ["📅", "Il giorno prima", ["Apri nel BO il corso del tuo gruppo e poi la lezione.", "Se il tuo corso ha nelle Teacher notes un video che spiega la lezione, guardalo. Non tutti i corsi nel nuovo formato ce l’hanno.", "Leggi la scheda 1 e le Teacher notes di ogni scheda.", "Fai ciò che la scheda 1 ti chiede di preparare.", "<b>Fai tu tutta la lezione</b>, come la farebbe uno studente: ogni compito, fino al progetto.", "Leggi anche la lezione successiva, per incuriosire i tuoi studenti alla fine."]],
-          ["⏰", "Poco prima della lezione", ["Apri la lezione nel BO, con le Teacher notes in una seconda finestra.", "Disattiva la <b>traduzione automatica</b> del browser: rovina codici e comandi.", "Apri il risultato finito che mostrerai all’inizio.", "Sappi dov’è la soluzione pronta o il progetto di riserva."]],
+          ["⏰", "Poco prima della lezione", ["Apri la lezione nel BO, con le Teacher notes in una seconda finestra.", "Disattiva la <b>traduzione automatica</b> del browser: rovina codici e comandi.", "Apri il risultato finito che mostrerai all’inizio.", "Controlla dove trovare la soluzione già pronta o il progetto di riserva."]],
           ["🎥", "Durante la lezione", ["Inizia puntuale: apri <b>Compiti</b> e una scheda, poi clicca su <b>Lead the group</b> nella barra di Classroom.", "Segna le presenze durante il riscaldamento.", "In ogni scheda, segui le sue Teacher notes.", "Ogni studente <b>consegna il suo progetto</b>: un link o un file + <b>Submit</b> (e lo pubblica in Sparks quando la lezione lo chiede).", "Ultimi minuti: la presentazione e la riflessione (da non tagliare mai), i compiti, una frase sulla prossima lezione."]]
         ]}
       ],
@@ -485,7 +485,7 @@ window.EM2 = {
       ],
       you: [
         { t: "check", id: "prep", sort: true, title: "La tua checklist prima della lezione",
-          intro: "Quali di queste cose fanno parte della tua preparazione e quali no? Ordina ogni elemento e poi controlla: vedi solo il tuo punteggio. Ti serve il {pct}%.",
+          intro: "Quali di queste cose fanno parte della tua preparazione e quali no? Indica per ogni voce se fa parte della tua preparazione, poi controlla il punteggio. Per superare la verifica devi ottenere almeno il {pct}%.",
           o: ["✅ Fa parte della mia preparazione", "❌ Non ne fa parte"],
           fail: "❌ {right}/{total} corrette. Rivedi la routine qui sopra e riprova.",
           questions: [
@@ -502,11 +502,11 @@ window.EM2 = {
             { q: "Preparare una mia idea per il progetto, da far copiare a ogni studente", a: 1 }
           ]}
       ],
-      key: "Leggi le note, <b>fai tu tutta la lezione</b> e sappi dov’è il backup." },
+      key: "Leggi le note, <b>fai tu tutta la lezione</b> e controlla dove trovare il materiale di riserva." },
 
     /* ================= 10 · Simulatore di Classroom ================= */
     { id: "sim", t: "Esercitati nel simulatore di Classroom", k: "15 min",
-      bridge: "Hai visto tutti i pezzi. Ora tieni una lezione nel nuovo formato in Classroom e risolvi situazioni reali. Niente paura: niente di ciò che fai arriva a uno studente vero.",
+      bridge: "Ora metti in pratica quanto hai imparato: simula una lezione nel nuovo formato in Classroom e affronta due situazioni tipiche. Le azioni nel simulatore non coinvolgono studenti reali.",
       exp: [
         { t: "steps", items: [
           ["Parte 1 · La guida", "Un tour passo dopo passo di una lezione nel nuovo formato in Classroom. È il ripasso finale di tutta la formazione, quindi non saltarlo."],
@@ -517,7 +517,7 @@ window.EM2 = {
       you: [
         { t: "sim", flag: "classSim", msg: "mc-classroom-done", e: "🎥", badge: "Simulatore",
           title: "Classroom: la guida + 3 situazioni reali",
-          text: "Una lezione dal vivo nel nuovo formato: il materiale è nelle schede, niente slide. Prima la guida, poi risolvi ciò che succede: circa 15 minuti.",
+          text: "Simuli una lezione nel nuovo formato usando le schede. Segui la guida, poi affronta le due situazioni proposte. In tutto, circa 15 minuti.",
           note: "Il simulatore si apre in una finestra dentro la formazione. Inizia dalla <b>guida</b> (Parte 1), poi risolvi le <b>situazioni dal vivo</b> (Parte 2).",
           winTodo: "Parte 1: la guida · Parte 2: situazioni dal vivo. Quando finisci entrambe, qui compare un messaggio.",
           winDone: "✅ Simulatore completato! Chiudi questa finestra con ✕ Chiudi e rispondi al sondaggio finale.",
@@ -539,7 +539,7 @@ window.EM2 = {
 
   end: {
     title: "Formazione completata. Ottimo lavoro! 🎉",
-    lead: "Sai dove vive la lezione, come trovarla e prepararla e come guidarla in Classroom. I tuoi studenti sono fortunati ad averti!"
+    lead: "Ora sai dove trovare la lezione nel BO, come prepararla e come condurla in Classroom. I tuoi studenti sono fortunati ad averti!"
   },
 
   /* Passo 5 · la scheda interattiva (somiglia alla piattaforma reale) */
