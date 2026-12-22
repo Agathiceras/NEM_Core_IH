@@ -173,7 +173,7 @@ body.done .task .ok{display:inline-block}
     document.getElementById('winOk').onclick = function () { o.remove(); };
   }
   window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'sparks-link-sent') { document.body.classList.add('done'); setTimeout(showWin, 900); }
+    if (e.data && e.data.type === 'sparks-link-sent') { if (window.parent !== window) window.parent.postMessage(e.data, '*'); document.body.classList.add('done'); setTimeout(showWin, 900); }
   });
   show(0);
 })();
