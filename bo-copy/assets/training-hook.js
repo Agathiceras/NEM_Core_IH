@@ -12,7 +12,7 @@
        opened in the Sparks tab (&url=...); then the training is told: postMessage {type:'sparks-link-sent'}. */
 (function () {
   var q = new URLSearchParams(location.search);
-  var LANGS = ['en', 'es', 'pt', 'tr', 'it', 'pl', 'id', 'ru'];
+  var LANGS = ['en', 'es', 'pt', 'tr', 'it', 'pl', 'id', 'ru', 'ar'];
   var isPlatform = /platform\.html$/i.test(location.pathname);
   // The language of the training lives in window.name ("kl-lang=xx;kl-found=1"): it lasts as long as this BO window
   // (the BO turns tr into en in its own links, so the first ?lang= of the window is the one of the training).
@@ -57,7 +57,7 @@
     }
     if (hl.length) {
       css('.sp.kl-hl{outline:3px solid #ec5fa6;outline-offset:3px;border-radius:10px}.kl-look{margin-left:10px;background:#ec5fa6;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}');
-      var LOOK = { en: '👀 Look here', es: '👀 Mira aquí', pt: '👀 Olhe aqui', tr: '👀 Buraya bakın', it: '👀 Guarda qui', pl: '👀 Spójrz tutaj', id: '👀 Lihat di sini', ru: "👀 Смотрите сюда" };
+      var LOOK = { en: '👀 Look here', es: '👀 Mira aquí', pt: '👀 Olhe aqui', tr: '👀 Buraya bakın', it: '👀 Guarda qui', pl: '👀 Spójrz tutaj', id: '👀 Lihat di sini', ru: "👀 Смотрите сюда", ar: "👀 انظر هنا" };
       afterRender(function () {
         var first = null;
         Array.prototype.forEach.call(document.querySelectorAll('.sp'), function (sp) {
@@ -86,7 +86,8 @@
       it: 'Questo non è il link del tuo progetto. Vai alla scheda di <b>Kodland Sparks</b>, copia l’indirizzo in alto e incollalo qui.',
       pl: 'To nie jest link do twojego projektu. Przejdź do karty <b>Kodland Sparks</b>, skopiuj adres u góry i wklej go tutaj.',
       id: 'Ini bukan tautan proyekmu. Buka tab <b>Kodland Sparks</b>, salin alamat di bagian atas lalu tempel di sini.',
-      ru: "Это не ссылка на твой проект. Открой вкладку <b>Kodland Sparks</b>, скопируй адрес сверху и вставь его сюда."
+      ru: "Это не ссылка на твой проект. Открой вкладку <b>Kodland Sparks</b>, скопируй адрес сверху и вставь его сюда.",
+      ar: "هذا ليس رابط مشروعك. افتح تبويب <b>Kodland Sparks</b> وانسخ العنوان في الأعلى والصقه هنا."
     };
     css('.tn{display:none!important}' +   // the tutor plays the student here: no Teacher notes
         '.kl-no{margin-top:10px;background:#fff1f5;border:1px solid #f7b6cf;color:#8a1846;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}' +
@@ -164,6 +165,7 @@
     next: '<b>Langkah berikutnya:</b> luangkan satu menit untuk membaca {TN}: dengan catatan inilah Anda akan mengajar Lesson 1. Jika sudah siap, tutup jendela ini dengan <b>✕ Tutup</b> di atas lalu jawab kuis modul.',
     btn: 'Baca {TN}' };
   TXT.ru = {"title": "Вы нашли методичку урока!", "done": "✅ Задание выполнено: вы нашли Teacher notes.", "body": "Это материал <b>Lesson 1</b> курса Vibe Coding. Жёлтый блок <b>{TN}</b> в верхней части карточки — ваша методичка: план всего урока, главный результат и что делать, если не хватает времени или подвела техника. У каждой карточки есть и свои заметки.", "next": "<b>Следующий шаг:</b> уделите минуту и прочитайте {TN}: по этим заметкам вы будете вести Lesson 1. Когда будете готовы, закройте это окно кнопкой <b>✕ Закрыть</b> сверху и пройдите проверку по модулю.", "btn": "Читать {TN}"};
+  TXT.ar = {"title": "وجدت دليل الدرس!", "done": "✅ اكتمل النشاط: وجدت Teacher notes.", "body": "هذه مادة <b>Lesson 1</b> في Vibe Coding. القسم الأصفر <b>{TN}</b> أعلى البطاقة هو دليلك: خطة الدرس كاملًا، والنتيجة الرئيسية، وما تفعله إذا ضاق الوقت أو تعطلت التقنية. ولكل بطاقة ملاحظاتها أيضًا.", "next": "<b>الخطوة التالية:</b> خصص دقيقة لقراءة {TN}: فبها ستدرّس Lesson 1. عندما تكون مستعدًا أغلق هذه النافذة بالضغط على <b>✕ إغلاق</b> وأجب عن اختبار الوحدة.", "btn": "اقرأ {TN}"};
   var CG = {
     en: 'This is the material of <b>Lesson 1</b> of Code & Game lvl 1. The yellow block with <b>{TN}</b> at the top of the first card is your manual: the summary and timing of the lesson, the key result, how to prepare and your role. Every card has its own notes too.',
     es: 'Este es el material de la <b>Clase 1</b> de Code & Game lvl 1. El bloque amarillo con <b>{TN}</b> arriba de la primera tarjeta es tu manual: el resumen y los tiempos de la clase, el resultado clave, cómo prepararte y tu rol. Cada tarjeta tiene también sus propias notas.'
@@ -199,6 +201,7 @@
       '@keyframes klSpot{0%,100%{box-shadow:0 0 0 0 rgba(236,95,166,0)}50%{box-shadow:0 0 0 6px rgba(236,95,166,.55)}}');
     var o = document.createElement('div');
     o.id = 'klFound';
+    if (lg === 'ar') o.dir = 'rtl';
     var colors = ['#D3FF5F', '#ec5fa6', '#5b8cff', '#ffcc33', '#2fbf68', '#ff7a45'], conf = '';
     for (var i = 0; i < 140; i++) {
       var w = 6 + Math.random() * 7, h = w * (0.4 + Math.random() * 0.8);

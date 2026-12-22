@@ -465,3 +465,13 @@ body.rail-off .task{max-width:900px}
 .ba{max-width:1100px}
 .fcard.warn{max-width:520px;border-top:8px solid #f5a524}
 .fcard.warn p{font-size:16px;line-height:1.6;margin-bottom:22px}
+/* ---------- right-to-left (Arabic). The platform copies stay left-to-right, like the real platform. ---------- */
+[dir=rtl] .bo,[dir=rtl] .bocard,[dir=rtl] .kp-top,[dir=rtl] .simwin iframe{direction:ltr}
+[dir=rtl] .sec ul,[dir=rtl] .vlist,[dir=rtl] .outcomes ul,[dir=rtl] .ba ul,[dir=rtl] .rt ol{padding-left:0;padding-right:22px}
+[dir=rtl] ol.do li{padding-left:0;padding-right:50px}
+[dir=rtl] ol.do li::before{left:auto;right:0}
+[dir=rtl] .bigq{border-left-width:1.5px;border-right:6px solid var(--pink)}
+[dir=rtl] .acc summary::after,[dir=rtl] .spot-tag{margin-left:0;margin-right:auto}
+[dir=rtl] .cycle div:not(:last-child)::after{content:"←";right:auto;left:-11px}
+[dir=rtl] .legend span::before{margin-right:0;margin-left:6px}
+[dir=rtl] .stag,[dir=rtl] .atag{margin-left:0;margin-right:6px}

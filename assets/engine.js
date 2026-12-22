@@ -163,6 +163,7 @@
 
   /* ---------- skeleton ---------- */
   document.title = C.title; document.documentElement.lang = C.lang || 'en';
+  if (C.lang === 'ar') document.documentElement.dir = 'rtl';
   const langSw = (window.TRAINING_LANGS || []).length > 1 ? `<span class="langsw">${window.TRAINING_LANGS.map(l => `<a href="#" data-lang="${l[0]}" class="${l[0] === (C.lang || 'en') ? 'on' : ''}">${l[1]}</a>`).join('')}</span>` : '';
   $('#app').innerHTML = `<div class="band bar"><span class="bar-l"><button class="railtg" data-act="railTg" aria-label="${esc(U.menuHide || 'Menu')}">☰ <span>${U.menu || 'Menu'}</span></button><span class="logo">kodland</span></span><span class="bar-r">${REVIEW ? `<span class="chip rv" title="${esc(U.reviewTip || '')}">👀 ${U.reviewMode || 'Review mode'}</span>` : ''}${langSw}<span class="chip">${C.chip || ''}</span></span></div>
     <main class="band"><div class="wrap"><aside class="rail" id="rail"></aside><article class="page" id="page"></article></div></main>
@@ -316,7 +317,7 @@
   };
   const redrawSurvey = id => { const el = $(`[data-survey="${id}"]`); if (el) el.outerHTML = B.survey(SURVEYS[id]); };
   // Who the tutor is: from the start survey (or a Kodland training of this browser); region preselected from the language
-  const REGION_BY_LANG = { es:'latam', pt:'brazil', it:'italy', pl:'poland', ru:'cis', tr:'mena', id:'indonesia' };
+  const REGION_BY_LANG = { es:'latam', pt:'brazil', it:'italy', pl:'poland', ru:'cis', ar:'mena', tr:'mena', id:'indonesia' };
   function who(){
     const s = S.survey.start; if (s && s.user_email) return { email:s.user_email, region:s.region || '' };
     try { const v = JSON.parse(localStorage.getItem('kl-m0-identity') || 'null'); if (v && v.email) return { email:v.email, region:v.region || REGION_BY_LANG[C.lang] || '' }; } catch(e){}
