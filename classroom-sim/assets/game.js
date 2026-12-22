@@ -160,7 +160,7 @@
   /* ---------- chat: Enter or Send ---------- */
   // Situation 1: any message that sends Sofia to the Assignments tab counts, typos included
   // (assignment, asignment, asisgment, assigments, asignaciones, tareas, tasks…; pt: tarefas, atividades; tr: ödevler, görevler, etkinlik, aktivite; it: compiti; pl: zadania)
-  const ASSIGN = /a+s+i*s*[gn]+|as+i+[gs]+|tare|task|activ|ativ|[öo]dev|g[öo]rev|etkinlik|aktivite|compit|attivit|zada[nń]|zadani/i;
+  const ASSIGN = /a+s+i*s*[gn]+|as+i+[gs]+|tare|task|activ|ativ|[öo]dev|g[öo]rev|etkinlik|aktivite|compit|attivit|zada[nń]|zadani|tugas|aktivitas|задан|задач|активн|مهام|المهمة|واجب|نشاط|أنشطة|انشطة/i;
   function sendChat(){
     const inp = $g('#gcInput'), text = inp.value.trim(); if (!text) return;
     st.msgs.push({ me:true, text }); inp.value = ''; drawChat();

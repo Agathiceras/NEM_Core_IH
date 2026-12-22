@@ -533,6 +533,11 @@ svg{display:block}
 /* All the visible text comes from assets/content-<lang>.js (CONTENT) */
 const T = CONTENT.ui;
 document.documentElement.lang = CONTENT.lang;
+if (CONTENT.lang === 'ar'){ // Arabic text reads right to left; the Classroom layout itself stays as in the real platform
+  var rtl = document.createElement('style');
+  rtl.textContent = 'p,li,h1,h2,h3,h4,summary,td,th,small,.m-card,.g-note,.g-chat input{unicode-bidi:plaintext;text-align:start}';
+  document.head.appendChild(rtl);
+}
 document.title = T.title;
 
 /* =========================================================
